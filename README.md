@@ -8,17 +8,17 @@ Public release repository for **WZM 4.5.2 Offline** (`com.activision.callofduty.
 
 Get the latest build from the **[Releases](https://github.com/Giannnxx/WZMFORGE/releases)** page.
 
-## Highlights (`v21-stable`)
+## Highlights (`v22-stable`)
 
-- **Built-in SAF Setup Importer:** Import the 13 GB game data directly from storage without root, Shizuku, or PC.
-- **Fast 3D Lobby:** Event-driven 3D lobby boot with sub-second post-load reveal (`<1 s`) and real-time operator/skin/loadout sync.
+- **Accurate 1% Low Telemetry:** 512-frame rolling 5 s live 1% low HUD, per-30 s benchmark histograms (`p99 <= max_ms`), and separate active-combat metrics excluding spawn/death screens.
+- **Zero Mid-Match Watchdog Jitter:** Eliminates recurring 15 s `lodScaleSkinned` watchdog writes and 400 ms verification stalls.
+- **Android 16 ADPF (`PerformanceHintManager`):** Opt-in `OPTIONS → GRAPHICS → ADPF performance hint` running on a dedicated background thread (zero render-thread IPC, verified on `WZM_Main` & Vulkan render threads with 0 errors and 0 thermal penalty).
+- **120 Hz Low-Latency Frame Pacing (`60 / 72 / 75 / 80 / 90 FPS`):**
+  - `60 FPS (120Hz)` + ADPF: **`41.2–44.9 FPS` true 1% lows**, `p99 22–24 ms`, cool `28–36°C`
+  - `72 FPS (120Hz)` + ADPF: **`72.7 FPS` avg / `40.4 FPS` 1% low** *(note: non-integer divisor on 120 Hz displays)*
+- **Fast 3D Lobby (`<1 s` post-load reveal):** Event-driven 3D lobby boot with real-time operator, skin, and loadout sync.
 - **Direct Match Flow:** Native `PLAY` button launch directly from the 3D lobby and no-restart return to lobby.
-- **Snapdragon 8 Gen 2 / Adreno 740 Optimization Presets:**
-  - `8G2 540p Max FPS` / `8G2 540p Ultra FPS` (native DRS preserved, CAS & FSR disabled, crisp Aniso 16x + mipBias -0.5)
-  - `8G2 540p 60 Low-Lag` (120 Hz low-latency frame pacer locking flat 60 FPS with reduced GPU load & heat)
-  - 1-tap `Disable all shadows` toggle
-- **Built-in Real-Time Performance Overlay:** Toggleable HUD (`HUD: ON/OFF`) with FPS, 1% lows, frame time graph, GPU busy %, RAM, and battery temperature.
-- **Clean Production Build:** Zero diagnostic Vulkan profiler hooks; byte-identical `libgame.so` and `resources.arsc`.
+- **Built-in SAF Setup Importer & Performance HUD:** Zero root/Shizuku/PC setup, toggleable real-time HUD, byte-identical `libgame.so` and `resources.arsc`.
 
 ## Installation
 
